@@ -16,6 +16,7 @@ import { loadExhibitions, showExhibitionModal, saveExhibition, deleteExhibition,
 import { loadMedia, initMediaUpload } from './media-browser.js';
 import { renderImagePicker, initImagePicker } from './image-picker.js';
 import { pathToUrl } from './storage-helpers.js';
+import { loadTraffic } from './traffic-module.js';
 
 // Check auth
 onAuthStateChanged(auth, (user) => {
@@ -73,6 +74,9 @@ async function loadSection(section) {
     case 'media':
       await loadMedia(storage, contentArea);
       initMediaUpload(storage);
+      break;
+    case 'traffic':
+      await loadTraffic(contentArea);
       break;
   }
 }
