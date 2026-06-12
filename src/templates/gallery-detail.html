@@ -1,56 +1,60 @@
 {{HEADER}}
 
-  <section class="gallery-hero">
-    <img src="/{{GALLERY_COVER}}" alt="{{GALLERY_TITLE}}">
-    <div class="hero-overlay"></div>
-    <h1>{{GALLERY_TITLE}}</h1>
-  </section>
+<section class="gallery-hero">
+  <img src="/{{GALLERY_COVER}}" alt="{{GALLERY_TITLE}}">
+  <div class="hero-overlay"></div>
+  <h1>{{GALLERY_TITLE}}</h1>
+</section>
 
-  <main class="gallery-content bg-white">
-    <div class="container-custom">
-      <a href="../galeries.html" class="back-link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        Retour aux galeries
-      </a>
-      
-      <div class="gallery-description">
-        <p>{{GALLERY_DESCRIPTION}}</p>
-      </div>
-      
-      <div class="gallery-images">
-        {{GALLERY_PHOTOS}}
-      </div>
+<main class="gallery-content bg-white">
+  <div class="container-custom">
+    <a href="../galeries.html" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Retour aux galeries
+    </a>
 
-      {{GALLERY_VIDEO}}
-      {{GALLERY_MAP}}
+    <div class="gallery-description">
+      <p>{{GALLERY_DESCRIPTION}}</p>
     </div>
-  </main>
+
+    <div class="gallery-images">
+      {{GALLERY_PHOTOS}}
+    </div>
+
+    {{GALLERY_VIDEO}}
+    {{GALLERY_MAP}}
+  </div>
+</main>
 
 {{FOOTER}}
 
 {{MOBILE_MENU}}
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fermer">×</button>
-    <div class="lightbox-counter"></div>
-    
-    <div class="swiper lightbox-swiper">
-      <div class="swiper-wrapper">
-        <!-- Photos injectées dynamiquement -->
-      </div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fermer">×</button>
+  <div class="lightbox-counter"></div>
+
+  <div class="swiper lightbox-swiper">
+    <div class="swiper-wrapper">
+      <!-- Photos injectées dynamiquement -->
     </div>
-    
-    <div class="lightbox-caption"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="/js/lightbox.js"></script>
-  <script src="/js/menu.js"></script>
+  <div class="lightbox-caption"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/js/lightbox.js"></script>
+<script src="/js/menu.js"></script>
+<script
+  src="https://websites-monitoring.vercel.app/tracking.js?siteId=jameel&key=8de0d6c62756bac9dc62bc8d88807af3"></script>
 </body>
+
 </html>
