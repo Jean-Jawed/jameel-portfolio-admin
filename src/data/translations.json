@@ -26,6 +26,21 @@
       "fr": "Toutes les galeries",
       "en": "All galleries",
       "ar": "جميع المعارض"
+    },
+    "selected": {
+      "fr": "Sélection",
+      "en": "Selected work",
+      "ar": "مختارات"
+    },
+    "read_more": {
+      "fr": "En savoir plus",
+      "en": "Read more",
+      "ar": "اقرأ المزيد"
+    },
+    "discover": {
+      "fr": "Découvrir les galeries",
+      "en": "Explore the galleries",
+      "ar": "اكتشف المعارض"
     }
   },
   "gallery": {
@@ -48,6 +63,21 @@
       "fr": "Localisation",
       "en": "Location",
       "ar": "الموقع"
+    },
+    "photos": {
+      "fr": "photos",
+      "en": "photos",
+      "ar": "صورة"
+    },
+    "next": {
+      "fr": "Galerie suivante",
+      "en": "Next gallery",
+      "ar": "المعرض التالي"
+    },
+    "reportage": {
+      "fr": "Reportage",
+      "en": "Story",
+      "ar": "تحقيق مصور"
     }
   },
   "about": {
@@ -90,6 +120,16 @@
       "fr": "Voir la publication",
       "en": "View publication",
       "ar": "عرض المنشور"
+    },
+    "portrait": {
+      "fr": "Portrait",
+      "en": "Portrait",
+      "ar": "صورة شخصية"
+    },
+    "year": {
+      "fr": "Année",
+      "en": "Year",
+      "ar": "السنة"
     }
   },
   "contact": {
@@ -157,6 +197,16 @@
       "fr": "Une erreur est survenue. Veuillez réessayer.",
       "en": "An error occurred. Please try again.",
       "ar": "حدث خطأ. يرجى المحاولة مرة أخرى."
+    },
+    "write": {
+      "fr": "Écrire",
+      "en": "Write",
+      "ar": "راسلني"
+    },
+    "intro": {
+      "fr": "Pour une commande, une publication, une exposition ou une collaboration.",
+      "en": "For commissions, publications, exhibitions or collaborations.",
+      "ar": "للطلبات والنشر والمعارض والتعاون."
     }
   },
   "footer": {

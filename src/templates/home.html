@@ -1,40 +1,47 @@
 {{HEADER}}
 
-<section class="hero-section">
-  <img src="/{{HERO_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}} - {{HERO_SUBTITLE}}">
-  <div class="hero-overlay"></div>
-  <div class="hero-content fade-in">
-    <h1>{{HERO_TITLE}}</h1>
-    <p>{{HERO_SUBTITLE}}</p>
-    <a href="galeries.html" class="btn btn-light">{{HERO_CTA}}</a>
-  </div>
-  <button class="scroll-down" aria-label="{{HERO_CTA}}">
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
-      stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
+<section class="hero">
+  <img src="/{{HERO_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}} - {{HERO_SUBTITLE}}" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <a href="#intro" class="hero-scroll" aria-label="{{HERO_CTA}}">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-width="1.25" d="M12 4v16m0 0l-6-6m6 6l6-6" />
     </svg>
-  </button>
+  </a>
 </section>
 
-<section id="content" class="carousel-section">
-  <div class="swiper carousel-swiper">
-    <div class="swiper-wrapper">
-      {{CAROUSEL_SLIDES}}
+<section id="intro" class="intro">
+  <div class="container-custom intro-grid">
+    <p class="label" data-reveal>{{HERO_TITLE}} — {{HERO_SUBTITLE}}</p>
+    <div class="intro-body" data-reveal>
+      <p class="intro-statement">{{INTRO_TEXT}}</p>
+      <a href="a-propos.html" class="text-link">{{TRAD_HOME_READ_MORE}} <span class="arrow">{{ARROW}}</span></a>
     </div>
-    <div class="swiper-pagination"></div>
-    <div class="swiper-button-prev" aria-label="{{TRAD_COMMON_PREVIOUS}}"></div>
-    <div class="swiper-button-next" aria-label="{{TRAD_COMMON_NEXT}}"></div>
   </div>
 </section>
 
-<section class="section bg-light">
+<section class="selection">
   <div class="container-custom">
-    <h2 class="section-title slide-up">{{TRAD_HOME_LATEST_WORK}}</h2>
-    <div class="gallery-grid">
-      {{FEATURED_GALLERIES}}
+    <div class="section-head" data-reveal>
+      <p class="label">{{TRAD_HOME_SELECTED}}</p>
     </div>
-    <div class="section-cta">
-      <a href="galeries.html" class="btn btn-outline">{{TRAD_HOME_VIEW_ALL}}</a>
+    <div class="selection-grid">
+      {{SELECTION}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-custom">
+    <div class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="label">{{TRAD_NAV_GALLERIES}}</p>
+        <h2 class="section-title">{{TRAD_HOME_LATEST_WORK}}</h2>
+      </div>
+      <a href="galeries.html" class="text-link">{{TRAD_HOME_VIEW_ALL}} <span class="arrow">{{ARROW}}</span></a>
+    </div>
+    <div class="index-grid">
+      {{FEATURED_GALLERIES}}
     </div>
   </div>
 </section>
@@ -43,28 +50,6 @@
 
 {{MOBILE_MENU}}
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script>
-  const swiper = new Swiper('.carousel-swiper', {
-    effect: 'fade',
-    fadeEffect: { crossFade: true },
-    speed: 800,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-    },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    keyboard: { enabled: true },
-    loop: true,
-  });
-</script>
 <script src="/js/menu.js"></script>
 <script
   src="https://websites-monitoring.vercel.app/tracking.js?siteId=jameel&key=8de0d6c62756bac9dc62bc8d88807af3"></script>

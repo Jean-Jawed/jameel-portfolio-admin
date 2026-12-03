@@ -1,35 +1,36 @@
 {{HEADER}}
 
-<main class="page bg-white">
+<main class="page">
   <div class="container-custom">
-    <div class="page-narrow">
-      <h1 class="page-title slide-up">{{TRAD_ABOUT_TITLE}}</h1>
-
-      <section class="about-section">
-        <h2>{{TRAD_ABOUT_BIOGRAPHY}}</h2>
-        <div class="bio-grid">
-          <div><img src="/{{PROFILE_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}}" class="bio-image"></div>
-          <div class="bio-text">
-            <p>{{BIO_LONG}}</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="about-section">
-        <h2>{{TRAD_ABOUT_INTERVIEW}}</h2>
-        <div class="video-container">
-          <iframe src="{{INTERVIEW_VIDEO}}" title="{{TRAD_ABOUT_INTERVIEW}}" allowfullscreen loading="lazy"></iframe>
-        </div>
-      </section>
-
-      {{SECTION_PAST_EXHIBITIONS}}
-
-      {{SECTION_UPCOMING_EXHIBITIONS}}
-
-      {{SECTION_PUBLICATIONS}}
-
-      {{SECTION_COLLABORATIONS}}
+    <div class="page-head" data-reveal>
+      <p class="label">{{TRAD_NAV_ABOUT}}</p>
+      <h1 class="page-title">{{PHOTOGRAPHER_NAME}}</h1>
     </div>
+
+    <section class="bio">
+      <figure class="bio-portrait" data-reveal>
+        <img src="/{{PROFILE_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}}">
+        <figcaption class="label">{{TRAD_ABOUT_PORTRAIT}}</figcaption>
+      </figure>
+      <div class="bio-text" data-reveal>
+        {{BIO_HTML}}
+      </div>
+    </section>
+
+    <section class="cv-section" data-reveal>
+      <p class="label cv-label">{{TRAD_ABOUT_INTERVIEW}}</p>
+      <div class="video-container">
+        <iframe src="{{INTERVIEW_VIDEO}}" title="{{TRAD_ABOUT_INTERVIEW}}" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </section>
+
+    {{SECTION_UPCOMING_EXHIBITIONS}}
+
+    {{SECTION_PAST_EXHIBITIONS}}
+
+    {{SECTION_PUBLICATIONS}}
+
+    {{SECTION_COLLABORATIONS}}
   </div>
 </main>
 

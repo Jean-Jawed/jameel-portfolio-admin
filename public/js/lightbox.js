@@ -15,7 +15,7 @@ function initLightbox() {
   galleryPhotos = Array.from(photoElements).map((img, index) => ({
     src: img.src,
     alt: img.alt,
-    caption: img.nextElementSibling?.textContent || '',
+    caption: img.dataset.caption || '',
     index: index
   }));
   

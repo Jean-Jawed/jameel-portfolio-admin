@@ -1,28 +1,24 @@
 {{HEADER}}
 
-<section class="gallery-hero">
-  <img src="/{{GALLERY_COVER}}" alt="{{GALLERY_TITLE}}">
-  <div class="hero-overlay"></div>
-  <div class="gallery-hero-content container-custom">
-    <h1>{{GALLERY_TITLE}}</h1>
-  </div>
-</section>
-
-<main class="gallery-content bg-white">
+<main class="story">
   <div class="container-custom">
     <a href="../galeries.html" class="back-link">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.5">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-      {{TRAD_GALLERY_BACK}}
+      <span class="arrow arrow--back">{{ARROW}}</span> {{TRAD_GALLERY_BACK}}
     </a>
 
-    <div class="gallery-description">
-      <p>{{GALLERY_DESCRIPTION}}</p>
-    </div>
+    <header class="story-head" data-reveal>
+      <p class="label">{{TRAD_GALLERY_REPORTAGE}} {{GALLERY_NUMBER}}</p>
+      <h1 class="story-title">{{GALLERY_TITLE}}</h1>
+      <p class="story-meta">{{GALLERY_META}}</p>
+      {{GALLERY_DESCRIPTION_BLOCK}}
+    </header>
+  </div>
 
+  <figure class="story-cover" data-reveal>
+    <img src="/{{GALLERY_COVER}}" alt="{{GALLERY_TITLE}}" fetchpriority="high">
+  </figure>
+
+  <div class="container-custom">
     <div class="gallery-images">
       {{GALLERY_PHOTOS}}
     </div>
@@ -30,6 +26,8 @@
     {{GALLERY_VIDEO}}
     {{GALLERY_MAP}}
   </div>
+
+  {{NEXT_GALLERY}}
 </main>
 
 {{FOOTER}}

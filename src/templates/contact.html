@@ -1,14 +1,30 @@
 {{HEADER}}
 
-<main class="page bg-light page-fill">
+<main class="page">
   <div class="container-custom">
-    <div class="page-narrow">
-      <h1 class="page-title slide-up">{{TRAD_CONTACT_TITLE}}</h1>
+    <div class="page-head" data-reveal>
+      <p class="label">{{TRAD_CONTACT_TITLE}}</p>
+      <h1 class="page-title">{{TRAD_CONTACT_INTRO}}</h1>
+    </div>
 
-      <div class="contact-grid">
-        <div>
-          <h2 class="contact-heading">{{TRAD_CONTACT_SEND_MESSAGE}}</h2>
-          <form id="contact-form" action="{{FORMSPREE_ENDPOINT}}" method="POST">
+    <div class="contact-grid">
+      <div class="contact-direct" data-reveal>
+        <p class="label">{{TRAD_CONTACT_WRITE}}</p>
+        <a href="mailto:{{PHOTOGRAPHER_EMAIL}}" class="contact-email">{{PHOTOGRAPHER_EMAIL}}</a>
+
+        <p class="label">{{TRAD_CONTACT_PHONE}}</p>
+        <a href="tel:{{PHOTOGRAPHER_PHONE}}" class="contact-phone" dir="ltr">{{PHOTOGRAPHER_PHONE}}</a>
+
+        <p class="label">{{TRAD_CONTACT_FOLLOW}}</p>
+        <div class="social-links">
+          {{SOCIAL_LINKS}}
+        </div>
+      </div>
+
+      <div class="contact-form-wrap" data-reveal>
+        <p class="label">{{TRAD_CONTACT_SEND_MESSAGE}}</p>
+        <form id="contact-form" action="{{FORMSPREE_ENDPOINT}}" method="POST">
+          <div class="form-row">
             <div class="form-group">
               <label for="name" class="form-label">{{TRAD_CONTACT_NAME}} *</label>
               <input type="text" id="name" name="name" required autocomplete="name" class="form-input">
@@ -17,53 +33,18 @@
               <label for="email" class="form-label">{{TRAD_CONTACT_EMAIL}} *</label>
               <input type="email" id="email" name="email" required autocomplete="email" class="form-input">
             </div>
-            <div class="form-group">
-              <label for="subject" class="form-label">{{TRAD_CONTACT_SUBJECT}} *</label>
-              <input type="text" id="subject" name="subject" required class="form-input">
-            </div>
-            <div class="form-group">
-              <label for="message" class="form-label">{{TRAD_CONTACT_MESSAGE}} *</label>
-              <textarea id="message" name="message" required class="form-textarea"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" data-sending="{{TRAD_CONTACT_SENDING}}"
-              data-success="{{TRAD_CONTACT_SUCCESS}}" data-error="{{TRAD_CONTACT_ERROR}}">{{TRAD_CONTACT_SEND}}</button>
-          </form>
-        </div>
-
-        <div>
-          <h2 class="contact-heading">{{TRAD_CONTACT_PROFESSIONAL}}</h2>
-          <div class="contact-info-box">
-            <div class="contact-info-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <div>
-                <div class="contact-info-label">{{TRAD_CONTACT_EMAIL}}</div>
-                <div class="contact-info-value"><a href="mailto:{{PHOTOGRAPHER_EMAIL}}">{{PHOTOGRAPHER_EMAIL}}</a></div>
-              </div>
-            </div>
-            <div class="contact-info-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                </path>
-              </svg>
-              <div>
-                <div class="contact-info-label">{{TRAD_CONTACT_PHONE}}</div>
-                <div class="contact-info-value"><a href="tel:{{PHOTOGRAPHER_PHONE}}" dir="ltr">{{PHOTOGRAPHER_PHONE}}</a></div>
-              </div>
-            </div>
-            <div class="contact-social">
-              <p class="contact-info-label">{{TRAD_CONTACT_FOLLOW}}</p>
-              <div class="social-links">
-                {{SOCIAL_LINKS}}
-              </div>
-            </div>
           </div>
-        </div>
+          <div class="form-group">
+            <label for="subject" class="form-label">{{TRAD_CONTACT_SUBJECT}} *</label>
+            <input type="text" id="subject" name="subject" required class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="message" class="form-label">{{TRAD_CONTACT_MESSAGE}} *</label>
+            <textarea id="message" name="message" required rows="5" class="form-textarea"></textarea>
+          </div>
+          <button type="submit" class="btn-submit" data-sending="{{TRAD_CONTACT_SENDING}}"
+            data-success="{{TRAD_CONTACT_SUCCESS}}" data-error="{{TRAD_CONTACT_ERROR}}">{{TRAD_CONTACT_SEND}}</button>
+        </form>
       </div>
     </div>
   </div>

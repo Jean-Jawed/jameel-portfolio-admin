@@ -1,18 +1,12 @@
-<footer>
+<footer class="site-footer">
     <div class="container-custom">
+      <div class="footer-top">
+        <a href="/{{LANG}}/" class="footer-name">{{PHOTOGRAPHER_NAME}}</a>
+        <p class="footer-tagline">{{TRAD_SITE_TAGLINE}}</p>
+      </div>
       <div class="footer-grid">
         <div class="footer-section">
-          <h3 class="logo">{{PHOTOGRAPHER_NAME}}</h3>
-          <p class="footer-text">
-            © {{YEAR}} {{PHOTOGRAPHER_NAME}}. {{TRAD_FOOTER_RIGHTS}}.<br>
-            {{TRAD_FOOTER_DESIGN_DEV}} : <a href="https://virgule-studio.fr" target="_blank" rel="noopener">Virgule-Studio</a>.
-          </p>
-          <p class="footer-admin">
-            <a href="/admin/">Admin</a>
-          </p>
-        </div>
-        <div class="footer-section">
-          <h3>{{TRAD_FOOTER_NAV}}</h3>
+          <p class="label">{{TRAD_FOOTER_NAV}}</p>
           <ul class="footer-nav">
             <li><a href="/{{LANG}}/" class="footer-link">{{TRAD_FOOTER_HOME}}</a></li>
             <li><a href="/{{LANG}}/galeries.html" class="footer-link">{{TRAD_NAV_GALLERIES}}</a></li>
@@ -21,11 +15,26 @@
           </ul>
         </div>
         <div class="footer-section">
-          <h3>{{TRAD_FOOTER_FOLLOW}}</h3>
+          <p class="label">{{TRAD_CONTACT_TITLE}}</p>
+          <ul class="footer-nav">
+            <li><a href="mailto:{{PHOTOGRAPHER_EMAIL}}" class="footer-link">{{PHOTOGRAPHER_EMAIL}}</a></li>
+            <li><a href="tel:{{PHOTOGRAPHER_PHONE}}" class="footer-link" dir="ltr">{{PHOTOGRAPHER_PHONE}}</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <p class="label">{{TRAD_FOOTER_FOLLOW}}</p>
           <div class="social-links">
             {{SOCIAL_LINKS}}
           </div>
         </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© {{YEAR}} {{PHOTOGRAPHER_NAME}}. {{TRAD_FOOTER_RIGHTS}}.</p>
+        <p>
+          {{TRAD_FOOTER_DESIGN_DEV}} : <a href="https://virgule-studio.fr" target="_blank" rel="noopener">Virgule-Studio</a>
+          <span class="footer-sep">·</span>
+          <a href="/admin/" class="footer-admin">Admin</a>
+        </p>
       </div>
     </div>
   </footer>

@@ -1,4 +1,4 @@
-// Menu Mobile Toggle
+// Menu mobile, en-tête et apparitions au défilement
 document.addEventListener('DOMContentLoaded', function() {
   const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
   const mobileMenu = document.querySelector('.mobile-menu');
@@ -17,37 +17,44 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', openMenu);
-
-    if (mobileMenuClose) {
-      mobileMenuClose.addEventListener('click', closeMenu);
-    }
-
-    // Fermer le menu au clic sur un lien ou avec Échap
+    if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMenu);
     mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu();
     });
   }
 
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // Scroll down button on hero
-  const scrollDownBtn = document.querySelector('.scroll-down');
-  if (scrollDownBtn) {
-    scrollDownBtn.addEventListener('click', function() {
-      const contentSection = document.getElementById('content');
-      if (contentSection) {
-        contentSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
+  // En-tête : transparent sur la photo d'accueil, opaque dès qu'on défile
+  const header = document.querySelector('.site-header');
+  function updateHeader() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 40);
   }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  // Apparition en fondu des blocs au défilement
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Fondu des images une fois chargées
+  document.querySelectorAll('main img, .hero img').forEach(img => {
+    if (img.complete) {
+      img.classList.add('is-loaded');
+    } else {
+      img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+      img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
+    }
+  });
 });
