@@ -70,4 +70,62 @@ function generateSlug(text) {
         .trim();
 }
 
-module.exports = { downloadAllImages, generateSlug };
+/**
+ * Réduit le poids des images téléchargées (en place, mêmes noms de fichiers) :
+ * 2400 px max sur le plus grand côté, JPEG qualité 80. Les photos d'origine
+ * (souvent 4 à 8 Mo) ralentissaient fortement l'affichage du site.
+ * En cas d'erreur sur un fichier, l'original est conservé.
+ */
+async function optimizeImages(distDir) {
+    let sharp;
+    try {
+        sharp = require('sharp');
+    } catch (e) {
+        console.warn('⚠️  sharp indisponible, images non optimisées');
+        return;
+    }
+
+    console.log('🗜️  Optimisation des images...');
+    const MAX_SIZE = 2400;
+    let before = 0;
+    let after = 0;
+
+    const files = [];
+    (function walk(dir) {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) walk(full);
+            else if (/.(jpe?g|png)$/i.test(entry.name)) files.push(full);
+        }
+    })(path.join(distDir, 'images'));
+
+    for (const file of files) {
+        try {
+            const input = fs.readFileSync(file);
+            const isPng = /.png$/i.test(file);
+            let pipeline = sharp(input)
+                .rotate() // applique l'orientation EXIF avant de retirer les métadonnées
+                .resize(MAX_SIZE, MAX_SIZE, { fit: 'inside', withoutEnlargement: true });
+            pipeline = isPng
+                ? pipeline.png({ compressionLevel: 9, palette: true, quality: 85 })
+                : pipeline.jpeg({ quality: 80, mozjpeg: true, progressive: true });
+            const output = await pipeline.toBuffer();
+
+            before += input.length;
+            if (output.length < input.length) {
+                fs.writeFileSync(file, output);
+                after += output.length;
+            } else {
+                after += input.length;
+            }
+        } catch (e) {
+            console.warn(`  ⚠️  ${path.basename(file)} non optimisée : ${e.message}`);
+        }
+    }
+
+    const mb = n => (n / 1024 / 1024).toFixed(1);
+    console.log(`✅ ${files.length} images : ${mb(before)} Mo → ${mb(after)} Mo
+`);
+}
+
+module.exports = { downloadAllImages, optimizeImages, generateSlug };

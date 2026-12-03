@@ -6,7 +6,7 @@ const { initializeApp } = require('firebase/app');
 const { getStorage } = require('firebase/storage');
 const { fetchData } = require('./fetch-data');
 const { renderTemplates } = require('./render-templates');
-const { downloadAllImages } = require('./helpers');
+const { downloadAllImages, optimizeImages } = require('./helpers');
 const firebaseConfig = require('../firebase-config');
 
 const DIST_DIR = path.join(__dirname, '../dist');
@@ -28,6 +28,7 @@ async function build() {
 
         // 2. Télécharger images Storage
         await downloadAllImages(storage, DIST_DIR);
+        await optimizeImages(DIST_DIR);
 
         // 3. Récupérer les données Firestore
         console.log('📡 Récupération des données Firestore...');

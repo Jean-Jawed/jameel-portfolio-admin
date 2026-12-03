@@ -3,64 +3,43 @@ document.addEventListener('DOMContentLoaded', function() {
   const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
   const mobileMenu = document.querySelector('.mobile-menu');
   const mobileMenuClose = document.querySelector('.mobile-menu-close');
-  
+
+  function openMenu() {
+    mobileMenu.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (mobileMenuClose) mobileMenuClose.focus();
+  }
+
+  function closeMenu() {
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
   if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', function() {
-      mobileMenu.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  }
-  
-  if (mobileMenuClose) {
-    mobileMenuClose.addEventListener('click', function() {
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
-    });
-  }
-  
-  // Close menu when clicking on a link
-  const mobileLinks = document.querySelectorAll('.mobile-menu .nav-link');
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
-    });
-  });
-  
-  // Header scroll effect
-  const header = document.querySelector('header');
-  let lastScroll = 0;
-  
-  window.addEventListener('scroll', function() {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 50) {
-      header.classList.add('scrolled');
-      header.classList.remove('transparent');
-    } else {
-      header.classList.remove('scrolled');
-      if (document.body.classList.contains('home-page')) {
-        header.classList.add('transparent');
-      }
+    mobileMenuBtn.addEventListener('click', openMenu);
+
+    if (mobileMenuClose) {
+      mobileMenuClose.addEventListener('click', closeMenu);
     }
-    
-    lastScroll = currentScroll;
-  });
-  
+
+    // Fermer le menu au clic sur un lien ou avec Échap
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu();
+    });
+  }
+
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-      e.preventDefault();
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
-  
+
   // Scroll down button on hero
   const scrollDownBtn = document.querySelector('.scroll-down');
   if (scrollDownBtn) {

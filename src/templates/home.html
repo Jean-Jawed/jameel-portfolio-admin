@@ -1,42 +1,40 @@
 {{HEADER}}
 
 <section class="hero-section">
-  <img src="/{{HERO_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}} - Photographe documentaire">
+  <img src="/{{HERO_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}} - {{HERO_SUBTITLE}}">
   <div class="hero-overlay"></div>
   <div class="hero-content fade-in">
     <h1>{{HERO_TITLE}}</h1>
     <p>{{HERO_SUBTITLE}}</p>
-    <a href="galeries.html" class="btn btn-primary">{{HERO_CTA}}</a>
+    <a href="galeries.html" class="btn btn-light">{{HERO_CTA}}</a>
   </div>
-  <button class="scroll-down">
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24"
+  <button class="scroll-down" aria-label="{{HERO_CTA}}">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
       stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
     </svg>
   </button>
 </section>
 
-<section id="content" class="py-12 bg-white">
-  <div class="container-custom">
-    <div class="swiper carousel-swiper" style="height: 60vh; border-radius: 0.5rem; overflow: hidden;">
-      <div class="swiper-wrapper">
-        {{CAROUSEL_SLIDES}}
-      </div>
-      <div class="swiper-pagination"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
+<section id="content" class="carousel-section">
+  <div class="swiper carousel-swiper">
+    <div class="swiper-wrapper">
+      {{CAROUSEL_SLIDES}}
     </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev" aria-label="{{TRAD_COMMON_PREVIOUS}}"></div>
+    <div class="swiper-button-next" aria-label="{{TRAD_COMMON_NEXT}}"></div>
   </div>
 </section>
 
-<section class="py-16 bg-gray-50">
+<section class="section bg-light">
   <div class="container-custom">
-    <h2 class="text-3xl text-center mb-10 slide-up">Derniers travaux</h2>
+    <h2 class="section-title slide-up">{{TRAD_HOME_LATEST_WORK}}</h2>
     <div class="gallery-grid">
       {{FEATURED_GALLERIES}}
     </div>
-    <div class="text-center mt-12">
-      <a href="galeries.html" class="btn btn-outline">Toutes les galeries</a>
+    <div class="section-cta">
+      <a href="galeries.html" class="btn btn-outline">{{TRAD_HOME_VIEW_ALL}}</a>
     </div>
   </div>
 </section>
@@ -49,6 +47,8 @@
 <script>
   const swiper = new Swiper('.carousel-swiper', {
     effect: 'fade',
+    fadeEffect: { crossFade: true },
+    speed: 800,
     autoplay: {
       delay: 5000,
       disableOnInteraction: false,
@@ -61,6 +61,7 @@
       nextEl: '.swiper-button-next',
       prevEl: '.swiper-button-prev',
     },
+    keyboard: { enabled: true },
     loop: true,
   });
 </script>

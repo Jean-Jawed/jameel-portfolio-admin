@@ -1,12 +1,12 @@
 {{HEADER}}
 
-<main class="bg-white py-24">
+<main class="page bg-white">
   <div class="container-custom">
-    <div style="max-width: 64rem; margin: 0 auto;">
-      <h1 class="text-4xl md:text-5xl mb-10 slide-up">À propos de Jameel</h1>
+    <div class="page-narrow">
+      <h1 class="page-title slide-up">{{TRAD_ABOUT_TITLE}}</h1>
 
       <section class="about-section">
-        <h2>Biographie</h2>
+        <h2>{{TRAD_ABOUT_BIOGRAPHY}}</h2>
         <div class="bio-grid">
           <div><img src="/{{PROFILE_IMAGE}}" alt="{{PHOTOGRAPHER_NAME}}" class="bio-image"></div>
           <div class="bio-text">
@@ -16,39 +16,19 @@
       </section>
 
       <section class="about-section">
-        <h2>Interview</h2>
+        <h2>{{TRAD_ABOUT_INTERVIEW}}</h2>
         <div class="video-container">
-          <iframe src="{{INTERVIEW_VIDEO}}" allowfullscreen></iframe>
+          <iframe src="{{INTERVIEW_VIDEO}}" title="{{TRAD_ABOUT_INTERVIEW}}" allowfullscreen loading="lazy"></iframe>
         </div>
       </section>
 
-      <section class="about-section">
-        <h2>Expositions passées</h2>
-        <div class="card-grid">
-          {{PAST_EXHIBITIONS}}
-        </div>
-      </section>
+      {{SECTION_PAST_EXHIBITIONS}}
 
-      <section class="about-section">
-        <h2>Expositions à venir</h2>
-        <div class="card-grid">
-          {{UPCOMING_EXHIBITIONS}}
-        </div>
-      </section>
+      {{SECTION_UPCOMING_EXHIBITIONS}}
 
-      <section class="about-section">
-        <h2>Presse et publications</h2>
-        <div style="display: flex; flex-direction: column; gap: 2rem;">
-          {{PUBLICATIONS}}
-        </div>
-      </section>
+      {{SECTION_PUBLICATIONS}}
 
-      <section class="about-section">
-        <h2>Collaborations</h2>
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
-          {{COLLABORATIONS}}
-        </div>
-      </section>
+      {{SECTION_COLLABORATIONS}}
     </div>
   </div>
 </main>

@@ -3,12 +3,12 @@
       <div class="footer-grid">
         <div class="footer-section">
           <h3 class="logo">{{PHOTOGRAPHER_NAME}}</h3>
-          <p style="color: #9ca3af; margin-top: 1rem;">
-            {{TRAD_FOOTER_COPYRIGHT}} : © 2025 {{PHOTOGRAPHER_NAME}}. | 
-            {{TRAD_FOOTER_DESIGN_DEV}} : <a href="https://javed.fr"  target="_blank" rel="noopener" style="color: #9ca3af; text-decoration: underline;">Jawed</a>.
+          <p class="footer-text">
+            © {{YEAR}} {{PHOTOGRAPHER_NAME}}. {{TRAD_FOOTER_RIGHTS}}.<br>
+            {{TRAD_FOOTER_DESIGN_DEV}} : <a href="https://javed.fr" target="_blank" rel="noopener">Jawed</a>.
           </p>
-          <p style="margin-top: 0.5rem;">
-            <a href="/admin/" style="color: #6c757d; font-size: 12px; text-decoration: none; opacity: 0.6; transition: opacity 0.3s;">🔐 Admin</a>
+          <p class="footer-admin">
+            <a href="/admin/">Admin</a>
           </p>
         </div>
         <div class="footer-section">
@@ -23,9 +23,7 @@
         <div class="footer-section">
           <h3>{{TRAD_FOOTER_FOLLOW}}</h3>
           <div class="social-links">
-            <a href="{{INSTAGRAM_URL}}" target="_blank" class="social-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg>
-            </a>
+            {{SOCIAL_LINKS}}
           </div>
         </div>
       </div>

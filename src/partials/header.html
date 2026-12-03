@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="{{LANG}}">
+<html lang="{{LANG}}" dir="{{DIR}}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="{{PHOTOGRAPHER_NAME}} - Photographe documentaire">
-  <title>{{PHOTOGRAPHER_NAME}} | Photographe documentaire</title>
+  <meta name="description" content="{{PHOTOGRAPHER_NAME}} - {{TRAD_SITE_TAGLINE}}">
+  <title>{{PHOTOGRAPHER_NAME}} | {{TRAD_SITE_TAGLINE}}</title>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/main.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="/css/main.css">
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -16,24 +18,24 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <header class="scrolled">
-    <div class="container-custom flex items-center justify-between py-4">
+  <header class="site-header">
+    <div class="container-custom header-inner">
       <a href="/{{LANG}}/" class="logo">{{PHOTOGRAPHER_NAME}}</a>
       <nav class="desktop-nav">
         <ul>
-          <li><a href="/{{LANG}}/galeries.html" class="nav-link">{{TRAD_NAV_GALLERIES}}</a></li>
-          <li><a href="/{{LANG}}/a-propos.html" class="nav-link">{{TRAD_NAV_ABOUT}}</a></li>
-          <li><a href="/{{LANG}}/contact.html" class="nav-link">{{TRAD_NAV_CONTACT}}</a></li>
+          <li><a href="/{{LANG}}/galeries.html" class="nav-link{{NAV_ACTIVE_GALLERIES}}">{{TRAD_NAV_GALLERIES}}</a></li>
+          <li><a href="/{{LANG}}/a-propos.html" class="nav-link{{NAV_ACTIVE_ABOUT}}">{{TRAD_NAV_ABOUT}}</a></li>
+          <li><a href="/{{LANG}}/contact.html" class="nav-link{{NAV_ACTIVE_CONTACT}}">{{TRAD_NAV_CONTACT}}</a></li>
           <li class="lang-selector">
-            <a href="{{LANG_LINK_FR}}">FR</a>
-            <a href="{{LANG_LINK_EN}}">EN</a>
-            <a href="{{LANG_LINK_AR}}">عربي</a>
+            <a href="{{LANG_LINK_FR}}" lang="fr" class="{{LANG_ACTIVE_FR}}">FR</a>
+            <a href="{{LANG_LINK_EN}}" lang="en" class="{{LANG_ACTIVE_EN}}">EN</a>
+            <a href="{{LANG_LINK_AR}}" lang="ar" class="{{LANG_ACTIVE_AR}}">عربي</a>
           </li>
         </ul>
       </nav>
-      <button class="mobile-menu-btn">
+      <button class="mobile-menu-btn" aria-label="{{TRAD_SITE_MENU}}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>

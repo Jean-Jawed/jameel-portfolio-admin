@@ -20,7 +20,9 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  let filePath = path.join(DIST_DIR, req.url === '/' ? 'index.html' : req.url);
+  // Décoder l'URL (ex : "photo%2009.JPG" -> "photo 09.JPG") et ignorer la query string
+  const urlPath = decodeURIComponent(req.url.split('?')[0]);
+  let filePath = path.join(DIST_DIR, urlPath === '/' ? 'index.html' : urlPath);
   
   // Gérer les routes de langue sans .html
   if (req.url.match(/^\/(fr|en|ar)\/?$/)) {
@@ -38,7 +40,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   
-  const ext = path.extname(filePath);
+  const ext = path.extname(filePath).toLowerCase();
   const contentType = mimeTypes[ext] || 'application/octet-stream';
   
   fs.readFile(filePath, (err, content) => {

@@ -190,5 +190,34 @@
       "en": "Design and Development",
       "ar": "التصميم والتطوير"
     }
+  },
+  "site": {
+    "tagline": {
+      "fr": "Photographe documentaire",
+      "en": "Documentary photographer",
+      "ar": "مصور وثائقي"
+    },
+    "menu": {
+      "fr": "Menu",
+      "en": "Menu",
+      "ar": "القائمة"
+    }
+  },
+  "common": {
+    "close": {
+      "fr": "Fermer",
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    "previous": {
+      "fr": "Précédent",
+      "en": "Previous",
+      "ar": "السابق"
+    },
+    "next": {
+      "fr": "Suivant",
+      "en": "Next",
+      "ar": "التالي"
+    }
   }
 }

@@ -18,6 +18,73 @@ function t(key, lang) {
     return value[lang] || value['fr']; // Fallback FR si langue manquante
 }
 
+const ICONS = {
+    instagram: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>',
+    facebook: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>',
+    twitter: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>'
+};
+
+// N'affiche que les réseaux réellement renseignés
+function socialLinksHTML(data) {
+    const social = data.settings.photographer.social || {};
+    const labels = { instagram: 'Instagram', facebook: 'Facebook', twitter: 'X' };
+    return ['instagram', 'facebook', 'twitter']
+        .filter(k => social[k] && social[k] !== '#')
+        .map(k => `<a href="${social[k]}" target="_blank" rel="noopener" class="social-link" aria-label="${labels[k]}">${ICONS[k]}</a>`)
+        .join('\n');
+}
+
+// Flèche orientée selon le sens de lecture
+function arrow(lang) {
+    return lang === 'ar' ? '←' : '→';
+}
+
+// Image de couverture, avec repli sur la première photo de la galerie
+function galleryCover(gallery) {
+    return gallery.cover_image || gallery.photos?.[0]?.image_url || '';
+}
+
+// Chemin absolu pour les images locales ("images/x.jpg" depuis /fr/a-propos.html pointait vers /fr/images/x.jpg)
+function assetUrl(src) {
+    if (!src) return '';
+    if (/^(https?:)?\/\//.test(src) || src.startsWith('data:')) return src;
+    return '/' + src.replace(/^\/+/, '');
+}
+
+// Masque proprement une image qui ne se charge pas
+const IMG_FALLBACK = `onerror="this.classList.add('img-broken')"`;
+
+function galleryCardHTML(gallery, lang) {
+    const cover = galleryCover(gallery);
+    const description = gallery.description_short?.[lang] || '';
+    return `
+        <a href="galeries/${gallery.slug[lang]}.html" class="gallery-card">
+          <div class="gallery-card-image">
+            ${cover ? `<img src="/${cover}" alt="${gallery.title[lang]}" loading="lazy" ${IMG_FALLBACK}>` : ''}
+          </div>
+          <div class="gallery-card-overlay">
+            <h3 class="gallery-card-title">${gallery.title[lang]}</h3>
+            ${description ? `<p class="gallery-card-description">${description}</p>` : ''}
+            <span class="gallery-card-link">${t('gallery.view_gallery', lang)} ${arrow(lang)}</span>
+          </div>
+        </a>`;
+}
+
+function aboutSection(title, inner, gridClass = 'card-grid') {
+    if (!inner.trim()) return '';
+    return `
+      <section class="about-section">
+        <h2>${title}</h2>
+        <div class="${gridClass}">
+          ${inner}
+        </div>
+      </section>`;
+}
+
+function cardImage(src, alt) {
+    return src ? `<img src="${assetUrl(src)}" alt="${alt}" class="card-image" loading="lazy" ${IMG_FALLBACK}>` : '';
+}
+
 function getLangLinks(currentLang, pageName, gallerySlug = null) {
     const langs = ['fr', 'en', 'ar'];
     const links = {};
@@ -103,7 +170,7 @@ function renderHome(lang, data, langDir, partials) {
     data.settings.homepage.carousel.forEach(item => {
         carouselHTML += `
           <div class="swiper-slide">
-            <img src="/${item.image}" alt="${item.caption?.[lang] || ''}" style="width: 100%; height: 100%; object-fit: cover;">
+            <img src="/${item.image}" alt="${item.caption?.[lang] || ''}" loading="lazy">
           </div>`;
     });
     html = html.replace('{{CAROUSEL_SLIDES}}', carouselHTML);
@@ -114,17 +181,7 @@ function renderHome(lang, data, langDir, partials) {
     const featuredGalleries = data.galleries.filter(g => featuredIds.includes(g.id));
     
     featuredGalleries.forEach(gallery => {
-        featuredHTML += `
-        <a href="galeries/${gallery.slug[lang]}.html" class="gallery-card">
-          <div class="gallery-card-image">
-            <img src="/${gallery.cover_image}" alt="${gallery.title[lang]}">
-          </div>
-          <div class="gallery-card-overlay">
-            <h3 class="gallery-card-title">${gallery.title[lang]}</h3>
-            <p class="gallery-card-description">${gallery.description_short[lang]}</p>
-            <span class="gallery-card-link">${t('gallery.view_gallery', lang)} →</span>
-          </div>
-        </a>`;
+        featuredHTML += galleryCardHTML(gallery, lang);
     });
     html = html.replace('{{FEATURED_GALLERIES}}', featuredHTML);
 
@@ -141,17 +198,7 @@ function renderGalleries(lang, data, langDir, partials) {
 
     let galleriesHTML = '';
     data.galleries.forEach(gallery => {
-        galleriesHTML += `
-        <a href="galeries/${gallery.slug[lang]}.html" class="gallery-card">
-          <div class="gallery-card-image">
-            <img src="/${gallery.cover_image}" alt="${gallery.title[lang]}">
-          </div>
-          <div class="gallery-card-overlay">
-            <h3 class="gallery-card-title">${gallery.title[lang]}</h3>
-            <p class="gallery-card-description">${gallery.description_short[lang]}</p>
-            <span class="gallery-card-link">${t('gallery.view_gallery', lang)} →</span>
-          </div>
-        </a>`;
+        galleriesHTML += galleryCardHTML(gallery, lang);
     });
     html = html.replace('{{GALLERIES_LIST}}', galleriesHTML);
 
@@ -167,17 +214,18 @@ function renderGalleryDetail(lang, gallery, data, langDir, partials) {
     html = replaceLangVars(html, lang, data, 'gallery-detail', gallery.slug);
 
     html = html.replace(/\{\{GALLERY_TITLE\}\}/g, gallery.title[lang]);
-    html = html.replace(/\{\{GALLERY_COVER\}\}/g, gallery.cover_image);
+    html = html.replace(/\{\{GALLERY_COVER\}\}/g, galleryCover(gallery));
     html = html.replace(/\{\{GALLERY_DESCRIPTION\}\}/g, gallery.description_long?.[lang] || gallery.description_short[lang]);
 
     // Photos
     let photosHTML = '';
     if (gallery.photos && gallery.photos.length > 0) {
         gallery.photos.forEach(photo => {
+            const caption = (photo.caption?.[lang] || '').trim();
             photosHTML += `
             <figure class="gallery-image-item">
-              <img src="/${photo.image_url}" alt="${photo.caption?.[lang] || ''}">
-              <figcaption class="gallery-image-caption">${photo.caption?.[lang] || ''}</figcaption>
+              <img src="/${photo.image_url}" alt="${caption || gallery.title[lang]}" loading="lazy">${caption ? `
+              <figcaption class="gallery-image-caption">${caption}</figcaption>` : ''}
             </figure>`;
         });
     }
@@ -187,8 +235,8 @@ function renderGalleryDetail(lang, gallery, data, langDir, partials) {
     let videoHTML = '';
     if (gallery.show_video && gallery.video_url) {
         videoHTML = `
-        <div style="margin-top: 4rem;">
-          <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">${t('gallery.documentary', lang)}</h3>
+        <div class="gallery-extra">
+          <h3>${t('gallery.documentary', lang)}</h3>
           <div class="video-container">
             <iframe src="${gallery.video_url}" allowfullscreen></iframe>
           </div>
@@ -201,8 +249,8 @@ function renderGalleryDetail(lang, gallery, data, langDir, partials) {
     if (gallery.show_map && gallery.map_location && gallery.map_location.latitude) {
         const mapUrl = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d${gallery.map_location.latitude}!2d${gallery.map_location.longitude}`;
         mapHTML = `
-        <div style="margin-top: 4rem;">
-          <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">${gallery.map_location.place_name?.[lang] || t('gallery.location', lang)}</h3>
+        <div class="gallery-extra">
+          <h3>${gallery.map_location.place_name?.[lang] || t('gallery.location', lang)}</h3>
           <div class="video-container">
             <iframe src="${mapUrl}" allowfullscreen loading="lazy"></iframe>
           </div>
@@ -231,7 +279,7 @@ function renderAbout(lang, data, langDir, partials) {
     data.exhibitions_past.forEach(expo => {
         pastExpoHTML += `
         <div class="card">
-          <img src="${expo.image}" alt="${expo.title[lang]}" class="card-image">
+          ${cardImage(expo.image, expo.title[lang])}
           <div class="card-content">
             <h3 class="card-title">${expo.title[lang]}</h3>
             <p class="card-meta">${expo.location[lang]} • ${expo.year}</p>
@@ -239,14 +287,14 @@ function renderAbout(lang, data, langDir, partials) {
           </div>
         </div>`;
     });
-    html = html.replace('{{PAST_EXHIBITIONS}}', pastExpoHTML);
+    html = html.replace('{{SECTION_PAST_EXHIBITIONS}}', aboutSection(t('about.past_exhibitions', lang), pastExpoHTML));
 
     // Expositions à venir
     let upcomingExpoHTML = '';
     data.exhibitions_upcoming.forEach(expo => {
         upcomingExpoHTML += `
         <div class="card">
-          <img src="${expo.image}" alt="${expo.title[lang]}" class="card-image">
+          ${cardImage(expo.image, expo.title[lang])}
           <div class="card-content">
             <span class="card-badge">${expo.year}</span>
             <h3 class="card-title">${expo.title[lang]}</h3>
@@ -255,41 +303,41 @@ function renderAbout(lang, data, langDir, partials) {
           </div>
         </div>`;
     });
-    html = html.replace('{{UPCOMING_EXHIBITIONS}}', upcomingExpoHTML);
+    html = html.replace('{{SECTION_UPCOMING_EXHIBITIONS}}', aboutSection(t('about.upcoming_exhibitions', lang), upcomingExpoHTML));
 
     // Publications
     let publicationsHTML = '';
     data.publications.forEach(pub => {
         publicationsHTML += `
-        <div class="card" style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; align-items: center;">
-          <img src="${pub.cover_image}" alt="${pub.title[lang]}" style="width: 100%; height: auto; border-radius: 0.5rem;">
-          <div>
+        <div class="card pub-card${pub.cover_image ? '' : ' pub-card--no-image'}">
+          ${pub.cover_image ? `<img src="${assetUrl(pub.cover_image)}" alt="${pub.title[lang]}" class="pub-image" loading="lazy" ${IMG_FALLBACK}>` : ''}
+          <div class="pub-content">
             <h3 class="card-title">${pub.title[lang]}</h3>
             <p class="card-meta">${pub.publisher} • ${pub.year}</p>
             <p class="card-description">${pub.description[lang]}</p>
-            <a href="${pub.external_url}" target="_blank" class="card-link">
+            <a href="${pub.external_url}" target="_blank" rel="noopener" class="card-link">
               ${t('about.view_publication', lang)}
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             </a>
           </div>
         </div>`;
     });
-    html = html.replace('{{PUBLICATIONS}}', publicationsHTML);
+    html = html.replace('{{SECTION_PUBLICATIONS}}', aboutSection(t('about.press_publications', lang), publicationsHTML, 'pub-list'));
 
     // Collaborations
     let collabsHTML = '';
     data.collaborations.forEach(collab => {
         collabsHTML += `
         <div class="card">
-          <img src="${collab.logo_image}" alt="${collab.organization}" class="card-image">
+          ${cardImage(collab.logo_image, collab.organization)}
           <div class="card-content">
             <h3 class="card-title">${collab.organization}</h3>
-            <p class="card-meta" style="font-weight: 600; color: #1a1a1a;">${collab.role[lang]}</p>
+            <p class="card-meta card-meta--strong">${collab.role[lang]}</p>
             <p class="card-description">${collab.description[lang]}</p>
           </div>
         </div>`;
     });
-    html = html.replace('{{COLLABORATIONS}}', collabsHTML);
+    html = html.replace('{{SECTION_COLLABORATIONS}}', aboutSection(t('about.collaborations', lang), collabsHTML, 'card-grid card-grid--3'));
 
     fs.writeFileSync(path.join(langDir, 'a-propos.html'), html);
 }
@@ -311,6 +359,18 @@ function renderContact(lang, data, langDir, partials) {
 function replaceLangVars(html, lang, data, pageName = 'index', gallerySlug = null) {
     // Variables globales
     html = html.replace(/\{\{LANG\}\}/g, lang);
+    html = html.replace(/\{\{DIR\}\}/g, lang === 'ar' ? 'rtl' : 'ltr');
+    html = html.replace(/\{\{YEAR\}\}/g, String(new Date().getFullYear()));
+    html = html.replace(/\{\{SOCIAL_LINKS\}\}/g, socialLinksHTML(data));
+
+    // Page et langue actives
+    const activeSection = { 'galeries': 'GALLERIES', 'gallery-detail': 'GALLERIES', 'a-propos': 'ABOUT', 'contact': 'CONTACT' }[pageName];
+    ['GALLERIES', 'ABOUT', 'CONTACT'].forEach(key => {
+        html = html.replace(new RegExp(`\\{\\{NAV_ACTIVE_${key}\\}\\}`, 'g'), key === activeSection ? ' active" aria-current="page' : '');
+    });
+    ['fr', 'en', 'ar'].forEach(l => {
+        html = html.replace(new RegExp(`\\{\\{LANG_ACTIVE_${l.toUpperCase()}\\}\\}`, 'g'), l === lang ? 'active" aria-current="true' : '');
+    });
     html = html.replace(/\{\{PHOTOGRAPHER_NAME\}\}/g, data.settings.photographer.name);
     html = html.replace(/\{\{PHOTOGRAPHER_EMAIL\}\}/g, data.settings.photographer.email);
     html = html.replace(/\{\{PHOTOGRAPHER_PHONE\}\}/g, data.settings.photographer.phone);
@@ -325,6 +385,11 @@ function replaceLangVars(html, lang, data, pageName = 'index', gallerySlug = nul
     html = html.replace(/\{\{LANG_LINK_AR\}\}/g, langLinks.ar);
     
     // Traductions UI
+    html = html.replace(/\{\{TRAD_SITE_TAGLINE\}\}/g, t('site.tagline', lang));
+    html = html.replace(/\{\{TRAD_SITE_MENU\}\}/g, t('site.menu', lang));
+    html = html.replace(/\{\{TRAD_COMMON_CLOSE\}\}/g, t('common.close', lang));
+    html = html.replace(/\{\{TRAD_COMMON_PREVIOUS\}\}/g, t('common.previous', lang));
+    html = html.replace(/\{\{TRAD_COMMON_NEXT\}\}/g, t('common.next', lang));
     html = html.replace(/\{\{TRAD_NAV_GALLERIES\}\}/g, t('nav.galleries', lang));
     html = html.replace(/\{\{TRAD_NAV_ABOUT\}\}/g, t('nav.about', lang));
     html = html.replace(/\{\{TRAD_NAV_CONTACT\}\}/g, t('nav.contact', lang));
