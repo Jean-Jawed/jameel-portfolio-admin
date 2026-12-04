@@ -186,6 +186,63 @@ function cvRow({ year = '', title = '', desc = '', place = '', link = '' }) {
    LIENS DE LANGUE
    ===================================================== */
 
+// URL publique du site (sitemap, canonical, hreflang)
+const SITE_URL = 'https://jameelsubay.com';
+const LANGS = ['fr', 'en', 'ar'];
+
+// Chemin absolu d'une page dans une langue donnée
+function pagePath(lang, pageName, gallery = null) {
+    if (gallery) return `/${lang}/galeries/${encodeURIComponent(slugFor(gallery, lang))}.html`;
+    if (pageName === 'index') return `/${lang}/`;
+    return `/${lang}/${pageName}.html`;
+}
+
+// Balises canonical + hreflang pour le <head>
+function seoLinks(lang, pageName, gallery) {
+    const alt = LANGS.map(l =>
+        `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${pagePath(l, pageName, gallery)}">`);
+    alt.push(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}${pagePath('fr', pageName, gallery)}">`);
+    return [`<link rel="canonical" href="${SITE_URL}${pagePath(lang, pageName, gallery)}">`, ...alt].join('\n  ');
+}
+
+// sitemap.xml (avec variantes de langue) et robots.txt
+function writeSitemap(data, distDir) {
+    const pages = [
+        { pageName: 'index', priority: '1.0' },
+        { pageName: 'galeries', priority: '0.9' },
+        ...data.galleries.map(g => ({ pageName: 'gallery-detail', gallery: g, priority: '0.8' })),
+        { pageName: 'a-propos', priority: '0.7' },
+        { pageName: 'contact', priority: '0.5' }
+    ];
+    const today = new Date().toISOString().slice(0, 10);
+    const urls = [];
+    pages.forEach(({ pageName, gallery, priority }) => {
+        const alternates = LANGS.map(l =>
+            `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pagePath(l, pageName, gallery)}"/>`).join('\n');
+        LANGS.forEach(lang => {
+            urls.push(`  <url>
+    <loc>${SITE_URL}${pagePath(lang, pageName, gallery)}</loc>
+${alternates}
+    <lastmod>${today}</lastmod>
+    <priority>${priority}</priority>
+  </url>`);
+        });
+    });
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`;
+    fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml);
+    fs.writeFileSync(path.join(distDir, 'robots.txt'),
+        `User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`);
+}
+
 function getLangLinks(currentLang, pageName, gallery = null) {
     const langs = ['fr', 'en', 'ar'];
     const links = {};
@@ -232,6 +289,8 @@ function renderTemplates(data, distDir) {
         renderAbout(lang, data, langDir, partials);
         renderContact(lang, data, langDir, partials);
     });
+
+    writeSitemap(data, distDir);
 }
 
 function loadPage(template, partials) {
@@ -420,6 +479,8 @@ function replaceLangVars(html, lang, data, pageName = 'index', gallery = null, b
     html = html.replace(/\{\{PHOTOGRAPHER_NAME\}\}/g, photographer.name);
     html = html.replace(/\{\{PHOTOGRAPHER_EMAIL\}\}/g, photographer.email);
     html = html.replace(/\{\{PHOTOGRAPHER_PHONE\}\}/g, photographer.phone);
+
+    html = html.replace('{{SEO_LINKS}}', seoLinks(lang, pageName, gallery));
 
     // Liens de changement de langue
     const langLinks = getLangLinks(lang, pageName, gallery);
