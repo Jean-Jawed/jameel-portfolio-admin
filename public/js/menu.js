@@ -48,6 +48,29 @@ document.addEventListener('DOMContentLoaded', function() {
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
+  // Bande horizontale de la page d'accueil : flèches précédent / suivant
+  const strip = document.querySelector('.strip');
+  if (strip) {
+    const prev = document.querySelector('.strip-prev');
+    const next = document.querySelector('.strip-next');
+    const rtl = document.documentElement.dir === 'rtl';
+    const updateButtons = () => {
+      const pos = Math.abs(strip.scrollLeft);
+      const max = strip.scrollWidth - strip.clientWidth;
+      if (prev) prev.disabled = pos <= 2;
+      if (next) next.disabled = pos >= max - 2;
+    };
+    const move = dir => {
+      strip.scrollBy({ left: dir * strip.clientWidth * 0.75 * (rtl ? -1 : 1), behavior: 'smooth' });
+    };
+    if (prev) prev.addEventListener('click', () => move(-1));
+    if (next) next.addEventListener('click', () => move(1));
+    strip.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    strip.querySelectorAll('img').forEach(img => img.addEventListener('load', updateButtons));
+    updateButtons();
+  }
+
   // Fondu des images une fois chargées
   document.querySelectorAll('main img, .hero img').forEach(img => {
     if (img.complete) {

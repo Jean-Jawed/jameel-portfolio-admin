@@ -11,8 +11,13 @@
 </section>
 
 <section id="intro" class="intro">
+  <div class="container-custom">
+    <h1 class="intro-title" data-reveal>
+      <span class="intro-name">{{HERO_TITLE}}</span>
+      <span class="intro-role">{{HERO_SUBTITLE}}</span>
+    </h1>
+  </div>
   <div class="container-custom intro-grid">
-    <p class="label" data-reveal>{{HERO_TITLE}} — {{HERO_SUBTITLE}}</p>
     <div class="intro-body" data-reveal>
       <p class="intro-statement">{{INTRO_TEXT}}</p>
       <a href="a-propos.html" class="text-link">{{TRAD_HOME_READ_MORE}} <span class="arrow">{{ARROW}}</span></a>
@@ -20,14 +25,22 @@
   </div>
 </section>
 
-<section class="selection">
+<section class="strip-section">
   <div class="container-custom">
-    <div class="section-head" data-reveal>
+    <div class="section-head section-head--split" data-reveal>
       <p class="label">{{TRAD_HOME_SELECTED}}</p>
+      <div class="strip-nav">
+        <button type="button" class="strip-btn strip-prev" aria-label="{{TRAD_COMMON_PREVIOUS}}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="1.25" d="M20 12H4m0 0l6-6m-6 6l6 6" /></svg>
+        </button>
+        <button type="button" class="strip-btn strip-next" aria-label="{{TRAD_COMMON_NEXT}}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="1.25" d="M4 12h16m0 0l-6-6m6 6l-6 6" /></svg>
+        </button>
+      </div>
     </div>
-    <div class="selection-grid">
-      {{SELECTION}}
-    </div>
+  </div>
+  <div class="strip" tabindex="0" data-reveal>
+    {{SELECTION}}
   </div>
 </section>
 

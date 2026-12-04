@@ -142,20 +142,19 @@ function indexGridHTML(galleries, lang, allGalleries) {
 
 // Sélection de l'accueil (anciennes images du carrousel), en mise en page éditoriale
 function selectionHTML(items, galleries, lang) {
-    const layout = ['wide', 'left', 'right', 'center', 'left', 'right'];
     return items.map((item, i) => {
         const gallery = galleries.find(g =>
             g.cover_image === item.image || (g.photos || []).some(p => p.image_url === item.image));
         const caption = tr(item.caption, lang) || (gallery ? tr(gallery.title, lang) : '');
-        const img = `<img src="${assetUrl(item.image)}" alt="${attr(caption)}" loading="lazy" ${IMG_FALLBACK}>`;
+        const img = `<img src="${assetUrl(item.image)}" alt="${attr(caption)}" loading="${i < 3 ? 'eager' : 'lazy'}" ${IMG_FALLBACK}>`;
         const media = gallery
-            ? `<a href="galeries/${slugFor(gallery, lang)}.html" class="selection-link">${img}</a>`
+            ? `<a href="galeries/${slugFor(gallery, lang)}.html" class="strip-link">${img}</a>`
             : img;
         return `
-        <figure class="selection-item selection-item--${layout[i % layout.length]}" data-reveal>
-          ${media}
-          ${caption ? `<figcaption class="selection-caption"><span class="index-num">${num(i)}</span> ${caption}</figcaption>` : ''}
-        </figure>`;
+    <figure class="strip-item">
+      ${media}
+      ${caption ? `<figcaption class="strip-caption"><span class="index-num">${num(i)}</span> ${caption}</figcaption>` : ''}
+    </figure>`;
     }).join('');
 }
 
