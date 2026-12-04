@@ -16,6 +16,7 @@ import { loadExhibitions, showExhibitionModal, saveExhibition, deleteExhibition,
 import { loadMedia, initMediaUpload } from './media-browser.js';
 import { renderImagePicker, initImagePicker } from './image-picker.js';
 import { pathToUrl } from './storage-helpers.js';
+import { cleanupImages, discardPendingUploads, imagePathsOfDoc } from './storage-cleanup.js';
 import { loadTraffic } from './traffic-module.js';
 
 // Check auth
@@ -52,6 +53,9 @@ navLinks.forEach(link => {
 
 // Load section
 async function loadSection(section) {
+  // Images envoyées dans la section quittée sans enregistrer : on les efface
+  discardPendingUploads();
+
   switch (section) {
     case 'dashboard':
       await loadDashboard();
@@ -497,10 +501,14 @@ async function saveSettings() {
     updated_at: serverTimestamp()
   };
   
+  const previousImages = await imagePathsOfDoc('settings', 'global');
   await setDoc(doc(db, 'settings', 'global'), settingsData, { merge: true });
-  
+
   setLoading(btn, false);
   showToast('✅ Paramètres enregistrés !');
+
+  // Anciennes images (profil, accueil, carrousel) qui ne servent plus nulle part
+  await cleanupImages(previousImages);
 }
 
 // Switch lang tabs
@@ -797,23 +805,39 @@ async function saveGallery(galleryId) {
     updated_at: serverTimestamp()
   };
   
+  // Images avant modification (couverture + photos)
+  const previousImages = await imagePathsOfDoc('galleries', galleryId, true);
+
   // Sauvegarder galerie
   await setDoc(doc(db, 'galleries', galleryId), galleryData, { merge: true });
-  
+
   // Sauvegarder photos
   await saveGalleryPhotos(db, galleryId);
-  
+
   setLoading(btn, false);
   showToast('✅ Galerie enregistrée !');
+
+  // Photos retirées / couverture remplacée : suppression effective si plus utilisées
+  await cleanupImages(previousImages);
+
   hideModal();
   loadGalleries();
 }
 
 window.deleteGallery = async function(id, title) {
-  if (!confirm(`Supprimer la galerie "${title}" ?`)) return;
-  
+  if (!confirm(`Supprimer la galerie "${title}" ?\n\nSes photos seront aussi supprimées définitivement du stockage, sauf celles utilisées ailleurs sur le site.`)) return;
+
+  const previousImages = await imagePathsOfDoc('galleries', id, true);
+
+  // Supprimer les documents photo (sinon ils restent orphelins dans Firestore)
+  const photosSnap = await getDocs(collection(db, 'galleries', id, 'photos'));
+  for (const photoDoc of photosSnap.docs) {
+    await deleteDoc(photoDoc.ref);
+  }
   await deleteDoc(doc(db, 'galleries', id));
   showToast('✅ Galerie supprimée !');
+
+  await cleanupImages(previousImages);
   loadGalleries();
 };
 
@@ -856,8 +880,10 @@ window.editExhibition = async function(id) {
   await loadImagePreviews(); // Charger previews
   document.getElementById('exhibition-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const previousImages = await imagePathsOfDoc('exhibitions', id);
     const success = await saveExhibition(db);
     if (success) {
+      await cleanupImages(previousImages);
       hideModal();
       loadExhibitions(db, contentArea);
     }
@@ -865,8 +891,10 @@ window.editExhibition = async function(id) {
 };
 
 window.deleteExhibition = async function(id, title) {
+  const previousImages = await imagePathsOfDoc('exhibitions', id);
   const success = await deleteExhibition(db, id, title);
   if (success) {
+    await cleanupImages(previousImages);
     loadExhibitions(db, contentArea);
   }
 };
@@ -899,8 +927,10 @@ window.editPublication = async function(id) {
   await loadImagePreviews(); // Charger previews
   document.getElementById('publication-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const previousImages = await imagePathsOfDoc('publications', id);
     const success = await savePublication(db);
     if (success) {
+      await cleanupImages(previousImages);
       hideModal();
       loadPublications(db, contentArea);
     }
@@ -908,8 +938,10 @@ window.editPublication = async function(id) {
 };
 
 window.deletePublication = async function(id, title) {
+  const previousImages = await imagePathsOfDoc('publications', id);
   const success = await deletePublication(db, id, title);
   if (success) {
+    await cleanupImages(previousImages);
     loadPublications(db, contentArea);
   }
 };
@@ -942,8 +974,10 @@ window.editCollaboration = async function(id) {
   await loadImagePreviews(); // Charger previews
   document.getElementById('collaboration-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const previousImages = await imagePathsOfDoc('collaborations', id);
     const success = await saveCollaboration(db);
     if (success) {
+      await cleanupImages(previousImages);
       hideModal();
       loadCollaborations(db, contentArea);
     }
@@ -951,8 +985,10 @@ window.editCollaboration = async function(id) {
 };
 
 window.deleteCollaboration = async function(id, org) {
+  const previousImages = await imagePathsOfDoc('collaborations', id);
   const success = await deleteCollaboration(db, id, org);
   if (success) {
+    await cleanupImages(previousImages);
     loadCollaborations(db, contentArea);
   }
 };
@@ -971,6 +1007,9 @@ window.showModal = function(content) {
 
 window.hideModal = function() {
   document.getElementById('modal').classList.remove('active');
+  // Fenêtre fermée : les images envoyées mais non enregistrées sont effacées
+  // (celles qui viennent d'être enregistrées sont référencées et donc conservées)
+  discardPendingUploads();
 };
 
 // Modal Media Browser (au-dessus de la modal principale)

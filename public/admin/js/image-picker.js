@@ -2,9 +2,10 @@
  * IMAGE PICKER - Composant réutilisable pour sélectionner/uploader des images
  */
 
-import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
 import { storage } from './firebase-init.js';
 import { extractStoragePath } from './storage-helpers.js';
+import { uploadCompressedImage } from './image-tools.js';
+import { trackUpload } from './storage-cleanup.js';
 
 /**
  * Render ImagePicker HTML
@@ -58,18 +59,9 @@ export function initImagePicker() {
       btn.disabled = true;
       
       try {
-        // Upload to Storage
-        const timestamp = Date.now();
-        const filename = file.name.replace(/[^a-zA-Z0-9.]/g, '_');
-        const storagePath = `images/${timestamp}_${filename}`;
-        const storageRef = ref(storage, storagePath);
-        await uploadBytes(storageRef, file);
-        
-        // Récupérer URL complète (pour vérification)
-        const fullUrl = await getDownloadURL(storageRef);
-        
-        // Extraire chemin relatif pour stockage Firestore
-        const relativePath = extractStoragePath(fullUrl);
+        // Compression puis upload ; l'image sera effacée si l'édition n'est pas enregistrée
+        const relativePath = await uploadCompressedImage(storage, 'images', file);
+        trackUpload(relativePath);
         
         // Update picker avec chemin relatif
         updateImagePicker(pickerId, relativePath);

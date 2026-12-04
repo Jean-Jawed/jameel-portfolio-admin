@@ -7,6 +7,8 @@ import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from 'http
 import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 import { extractStoragePath, pathToUrl } from './storage-helpers.js';
 import { storage } from './firebase-init.js';
+import { uploadCompressedImage } from './image-tools.js';
+import { trackUpload } from './storage-cleanup.js';
 
 export let currentGalleryPhotos = [];
 
@@ -104,17 +106,10 @@ export function initPhotosHandlers(storage, galleryId) {
     const preview = document.getElementById('photos-preview');
     
     for (const file of files) {
-      // Upload vers Storage
-      const filename = `${Date.now()}_${file.name}`;
-      const storagePath = `images/galleries/${galleryId}/${filename}`;
-      const storageRef = ref(storage, storagePath);
-      
       try {
-        await uploadBytes(storageRef, file);
-        const fullUrl = await getDownloadURL(storageRef);
-        
-        // Extraire chemin relatif pour Firestore
-        const relativePath = extractStoragePath(fullUrl);
+        // Compression puis upload ; l'image sera effacée si la galerie n'est pas enregistrée
+        const relativePath = await uploadCompressedImage(storage, `images/galleries/${galleryId}`, file);
+        trackUpload(relativePath);
         
         // Ajouter à la preview
         const photoData = {
@@ -131,6 +126,9 @@ export function initPhotosHandlers(storage, galleryId) {
         showToast(`❌ Erreur upload: ${error.message}`, 'error');
       }
     }
+    
+    // Afficher les vignettes (chemins relatifs -> URLs)
+    await loadPhotosPreviews();
     
     // Reset input
     e.target.value = '';
@@ -175,12 +173,12 @@ export async function saveGalleryPhotos(db, galleryId) {
  * Supprimer une photo
  */
 window.removePhoto = function(button) {
-  if (!confirm('Supprimer cette photo ?')) return;
-  
+  if (!confirm("Retirer cette photo de la galerie ?\n\nÀ l'enregistrement, le fichier sera aussi supprimé définitivement du stockage s'il n'est utilisé nulle part ailleurs.")) return;
+
   const photoItem = button.closest('.photo-item');
   photoItem.remove();
-  
-  showToast('Photo supprimée (sera effective après enregistrement)');
+
+  showToast("Photo retirée (effectif à l'enregistrement)");
 };
 
 /**
